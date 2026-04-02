@@ -101,7 +101,8 @@
         margin-bottom: 1.5rem;
       }
 
-      select {
+      select,
+      input[type="password"] {
         width: 100%;
         max-width: 420px;
         padding: 0.65rem 0.75rem;
@@ -114,6 +115,7 @@
       }
 
       select:focus,
+      input[type="password"]:focus,
       textarea:focus {
         outline: 2px solid var(--nz-blue);
         outline-offset: 2px;
@@ -168,6 +170,13 @@
 
       .btn-secondary:hover {
         background: var(--nz-blue-hover);
+      }
+
+      .hint {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: var(--muted);
+        margin-top: 0.25rem;
       }
 
       .error {
@@ -335,6 +344,22 @@
       <main>
         <form id="reflection-form" novalidate>
           <div class="field">
+            <label for="api-key">Anthropic API key</label>
+            <input
+              type="password"
+              id="api-key"
+              name="api-key"
+              autocomplete="off"
+              placeholder="sk-ant-api03-…"
+              required
+            />
+            <p class="hint">
+              Stored in this browser&rsquo;s localStorage so you only enter it once. Anyone with access
+              to this browser profile can view it in developer tools.
+            </p>
+          </div>
+
+          <div class="field">
             <label for="experience">How long have you been teaching?</label>
             <select id="experience" name="experience" required>
               <option value="">Select&hellip;</option>
@@ -492,9 +517,7 @@
           },
         ];
 
-        /** Replace with your Anthropic API key (this file will contain a secret if you do). */
-        const ANTHROPIC_API_KEY =
-          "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";
+        const API_KEY_STORAGE = "teaching_achievement_made_visible_anthropic_api_key";
 
         /** Merge rationales per focus area id from the model response. */
         function buildEvidenceMap(mappedFocusAreas) {
@@ -528,6 +551,7 @@
         }
 
         const form = document.getElementById("reflection-form");
+        const apiKeyInput = document.getElementById("api-key");
         const experienceSelect = document.getElementById("experience");
         const reflectionInput = document.getElementById("reflection");
         const submitBtn = document.getElementById("submit-btn");
@@ -541,6 +565,27 @@
         const developingNote = document.getElementById("developing-note");
 
         let lastResult = null;
+
+        function getStoredApiKey() {
+          try {
+            return localStorage.getItem(API_KEY_STORAGE) || "";
+          } catch (_) {
+            return "";
+          }
+        }
+
+        function setStoredApiKey(value) {
+          try {
+            const v = (value || "").trim();
+            if (v) localStorage.setItem(API_KEY_STORAGE, v);
+            else localStorage.removeItem(API_KEY_STORAGE);
+          } catch (_) {}
+        }
+
+        apiKeyInput.value = getStoredApiKey();
+        apiKeyInput.addEventListener("blur", function () {
+          setStoredApiKey(apiKeyInput.value);
+        });
 
         function showError(msg) {
           formError.textContent = msg || "";
@@ -603,14 +648,16 @@
         form.addEventListener("submit", async function (e) {
           e.preventDefault();
           showError("");
+          const apiKey = apiKeyInput.value.trim();
           const experienceLabel = experienceSelect.options[experienceSelect.selectedIndex].text;
           const experienceValue = experienceSelect.value;
           const reflection = reflectionInput.value;
 
-          if (!ANTHROPIC_API_KEY || ANTHROPIC_API_KEY === "[paste your key here]") {
-            showError("Set your Anthropic API key in the script (ANTHROPIC_API_KEY).");
+          if (!apiKey) {
+            showError("Please enter your Anthropic API key.");
             return;
           }
+          setStoredApiKey(apiKey);
           if (!experienceValue) {
             showError("Please select how long you have been teaching.");
             return;
@@ -633,7 +680,7 @@
           try {
             const reqHeaders = new Headers();
             reqHeaders.set("anthropic-dangerous-direct-browser-access", "true");
-            reqHeaders.set("x-api-key", ANTHROPIC_API_KEY);
+            reqHeaders.set("x-api-key", apiKey);
             reqHeaders.set("anthropic-version", "2023-06-01");
             reqHeaders.set("Content-Type", "application/json");
 
