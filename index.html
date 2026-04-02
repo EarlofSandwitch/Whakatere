@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teaching Achievement Made Visible</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --nz-blue: #00529b;
+        --nz-blue-hover: #003d75;
+        --text: #1a1a1a;
+        --muted: #5c5c5c;
+        --border: #e2e8f0;
+        --banner-green: #c8e6c9;
+        --banner-green-text: #1b5e20;
+        --tile-bg: #e8f2fb;
+        --tile-border: #9ec5e8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        background: #fff;
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      .page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+
+      .brand-logo {
+        text-align: center;
+        margin-bottom: 1.25rem;
+      }
+
+      .brand-mark {
+        width: 116px;
+        height: auto;
+        display: block;
+        margin: 0 auto 0.4rem;
+      }
+
+      .brand-wordmark {
+        color: var(--nz-blue);
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        font-size: 1rem;
+        line-height: 1.1;
+        margin-bottom: 0.2rem;
+      }
+
+      .brand-tagline {
+        color: #7a7a7a;
+        font-size: 0.78rem;
+        letter-spacing: 0.03em;
+      }
+
+      header {
+        border-bottom: 3px solid var(--nz-blue);
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--nz-blue);
+        letter-spacing: -0.02em;
+      }
+
+      header p {
+        margin: 0.5rem 0 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        color: var(--nz-blue);
+        margin-bottom: 0.35rem;
+        font-size: 0.95rem;
+      }
+
+      .field {
+        margin-bottom: 1.5rem;
+      }
+
+      select {
+        width: 100%;
+        max-width: 420px;
+        padding: 0.65rem 0.75rem;
+        font-size: 1rem;
+        font-family: inherit;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #fff;
+        color: var(--text);
+      }
+
+      select:focus,
+      textarea:focus {
+        outline: 2px solid var(--nz-blue);
+        outline-offset: 2px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 200px;
+        padding: 0.85rem 1rem;
+        font-size: 1rem;
+        font-family: inherit;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        resize: vertical;
+        line-height: 1.55;
+      }
+
+      .btn-primary {
+        display: inline-block;
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        font-family: inherit;
+        color: #fff;
+        background: var(--nz-blue);
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--nz-blue-hover);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        margin-top: 1.25rem;
+        padding: 0.65rem 1.25rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        font-family: inherit;
+        color: #fff;
+        background: var(--nz-blue);
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .btn-secondary:hover {
+        background: var(--nz-blue-hover);
+      }
+
+      .error {
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        background: #ffebee;
+        color: #b71c1c;
+        border-radius: 6px;
+        font-size: 0.95rem;
+      }
+
+      #results {
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .summary-banner {
+        padding: 1rem 1.25rem;
+        border-radius: 8px;
+        background: var(--banner-green);
+        color: var(--banner-green-text);
+        font-weight: 600;
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.45;
+      }
+
+      .tiles-heading {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .tile-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .focus-tile {
+        border-radius: 8px;
+        padding: 0.85rem 1rem;
+        border: 2px solid var(--tile-border);
+        background: var(--tile-bg);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .tile-id {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--nz-blue);
+      }
+
+      .tile-name {
+        font-size: 0.9rem;
+        color: var(--text);
+        line-height: 1.35;
+      }
+
+      .full-report-wrap {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .developing-note {
+        padding: 0.85rem 1rem;
+        background: #e3f2fd;
+        border-left: 4px solid var(--nz-blue);
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        color: var(--text);
+      }
+
+      .report-table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+
+      table.report {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+      }
+
+      table.report th,
+      table.report td {
+        padding: 0.6rem 0.75rem;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+
+      table.report thead th {
+        background: #f8fafc;
+        color: var(--nz-blue);
+        font-weight: 700;
+      }
+
+      table.report tbody tr:nth-child(even) {
+        background: #fafafa;
+      }
+
+      .col-std {
+        width: 2.5rem;
+        font-weight: 700;
+        color: var(--nz-blue);
+      }
+
+      .col-std-name {
+        min-width: 140px;
+        max-width: 200px;
+      }
+
+      .col-fa {
+        white-space: nowrap;
+        font-weight: 600;
+      }
+
+      .cell-empty {
+        color: var(--muted);
+        font-style: italic;
+      }
+
+      .cell-rationale {
+        max-width: 320px;
+      }
+
+      footer {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="brand-logo" aria-label="Whakatere logo">
+        <svg class="brand-mark" viewBox="0 0 120 80" role="img" aria-hidden="true">
+          <path d="M20 48 L60 10 L100 48 L88 48 L60 22 L32 48 Z" fill="#00529b"></path>
+          <path d="M30 70 L60 42 L90 70 L82 70 L60 50 L38 70 Z" fill="#00529b" opacity="0.35"></path>
+        </svg>
+        <div class="brand-wordmark">WHAKATERE</div>
+        <div class="brand-tagline">fast · easy · effective</div>
+      </div>
+
+      <header>
+        <h1>Teaching Achievement Made Visible</h1>
+        <p>
+          Reflect on a teaching moment and see how it connects to the Teaching Council&rsquo;s Standards
+          for the Teaching Profession (2026).
+        </p>
+      </header>
+
+      <main>
+        <form id="reflection-form" novalidate>
+          <div class="field">
+            <label for="experience">How long have you been teaching?</label>
+            <select id="experience" name="experience" required>
+              <option value="">Select&hellip;</option>
+              <option value="lt1">Less than 1 year</option>
+              <option value="1-3">1&ndash;3 years</option>
+              <option value="3-5">3&ndash;5 years</option>
+              <option value="5-10">5&ndash;10 years</option>
+              <option value="10p">More than 10 years</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reflection"
+              >Describe what happened recently when you noticed, recognised and responded to a
+              learner while you were teaching.</label
+            >
+            <textarea
+              id="reflection"
+              name="reflection"
+              required
+              placeholder="Write your reflection here&hellip;"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">Submit</button>
+        </form>
+
+        <p id="form-error" class="error" hidden role="alert"></p>
+
+        <section id="results" hidden>
+          <div id="summary-banner" class="summary-banner" role="status"></div>
+
+          <p class="tiles-heading">Matched focus areas</p>
+          <div id="tile-grid" class="tile-grid"></div>
+
+          <button type="button" class="btn-secondary" id="full-report-btn">Get Full Report</button>
+
+          <div id="full-report-wrap" class="full-report-wrap" hidden>
+            <div id="developing-note" class="developing-note" hidden>
+              As a developing teacher, your evidence will be assessed with support from a mentor or
+              kaiārahi.
+            </div>
+            <div class="report-table-wrap">
+              <table class="report" aria-label="Full standards mapping report">
+                <thead>
+                  <tr>
+                    <th scope="col">Std</th>
+                    <th scope="col">Standard</th>
+                    <th scope="col">Focus</th>
+                    <th scope="col">Focus area</th>
+                    <th scope="col">Evidence</th>
+                  </tr>
+                </thead>
+                <tbody id="report-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        Aligned with the New Zealand Teaching Council Standards for the Teaching Profession (2026).
+        This tool is for professional reflection and does not replace official appraisal processes.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const SYSTEM_PROMPT =
+          'You are an expert in the New Zealand Teaching Council\'s 2026 Standards for the Teaching Profession. A teacher has submitted a short reflection. Your job is to:\n\nIdentify three capacities within their reflection: (a) Understanding — what understanding did the teacher have that helped them NOTICE what the learner was doing or experiencing? (b) Knowledge — what knowledge did the teacher use to RECOGNISE what was happening? (c) Skills — what skills did the teacher use to RESPOND to what they recognised?\nMap those three capacities against the 8 Teaching Standards and their focus areas below.\nReturn a JSON object (no markdown, no explanation, just raw JSON) in this exact format:\n{\n"mappedFocusAreas": [\n{ "standard": 1, "standardName": "Te Tiriti o Waitangi partnership", "focusArea": "1.1", "focusAreaName": "...", "capacity": "Understanding|Knowledge|Skills", "rationale": "2 sentence explanation of why this maps here" }\n],\n"summary": "Congratulations! Your reflection maps to [X] focus areas across [Y] Teaching Standards.",\n"experienceLevel": "developing|proficient"\n}\nSet experienceLevel to \'developing\' if the teacher has less than 3 years experience, otherwise \'proficient\'.\n\nThe 8 Standards and focus areas are:\nStandard 1: Te Tiriti o Waitangi partnership — Focus areas: 1.1 Unique status of tangata whenua, 1.2 Histories heritages languages and cultures of Treaty partners, 1.3 Teaching experiences reflecting Te Tiriti partnership, 1.4 Te reo and tikanga Māori practice.\nStandard 2: Know the content and how to teach it — Focus areas: 2.1 Understand the content, 2.2 Enact the curriculum, 2.3 Evidence-informed teaching strategies, 2.4 Foster literacy and numeracy.\nStandard 3: Know the learner and the learning process — Focus areas: 3.1 How learning happens, 3.2 Diverse needs, 3.3 Culturally responsive teaching, 3.4 Own assumptions and beliefs.\nStandard 4: Plan for and implement effective teaching and learning — Focus areas: 4.1 Set high expectations, 4.2 Coherent and well-organised learning experiences, 4.3 Advance progress and achievement, 4.4 Use and adapt teaching strategies, 4.5 Enable learning-focused capabilities, 4.6 Māori succeeding as Māori.\nStandard 5: Create and maintain supportive and safe learning environments — Focus areas: 5.1 Learners feel safe to participate, 5.2 Learning setting meets diverse needs, 5.3 Manage setting and promote positive behaviour, 5.4 Use equipment and technologies appropriately.\nStandard 6: Assess, provide feedback, and report on learning — Focus areas: 6.1 Monitor pace of learning, 6.2 Identify progress and respond to needs, 6.3 Constructive and understandable feedback, 6.4 Communicate assessment information.\nStandard 7: Engage in professional learning — Focus areas: 7.1 Continuous cycle of professional growth, 7.2 Undertake professional learning, 7.3 Engage with colleagues.\nStandard 8: Engage in productive professional relationships — Focus areas: 8.1 Relate with parents/caregivers and whānau, 8.2 Cooperate in the interests of learners, 8.3 Contribute to the wider educational setting, 8.4 Communicate effectively.';
+
+        const STANDARDS = [
+          {
+            num: 1,
+            name: "Te Tiriti o Waitangi partnership",
+            focusAreas: [
+              { id: "1.1", name: "Unique status of tangata whenua" },
+              { id: "1.2", name: "Histories heritages languages and cultures of Treaty partners" },
+              { id: "1.3", name: "Teaching experiences reflecting Te Tiriti partnership" },
+              { id: "1.4", name: "Te reo and tikanga Māori practice" },
+            ],
+          },
+          {
+            num: 2,
+            name: "Know the content and how to teach it",
+            focusAreas: [
+              { id: "2.1", name: "Understand the content" },
+              { id: "2.2", name: "Enact the curriculum" },
+              { id: "2.3", name: "Evidence-informed teaching strategies" },
+              { id: "2.4", name: "Foster literacy and numeracy" },
+            ],
+          },
+          {
+            num: 3,
+            name: "Know the learner and the learning process",
+            focusAreas: [
+              { id: "3.1", name: "How learning happens" },
+              { id: "3.2", name: "Diverse needs" },
+              { id: "3.3", name: "Culturally responsive teaching" },
+              { id: "3.4", name: "Own assumptions and beliefs" },
+            ],
+          },
+          {
+            num: 4,
+            name: "Plan for and implement effective teaching and learning",
+            focusAreas: [
+              { id: "4.1", name: "Set high expectations" },
+              { id: "4.2", name: "Coherent and well-organised learning experiences" },
+              { id: "4.3", name: "Advance progress and achievement" },
+              { id: "4.4", name: "Use and adapt teaching strategies" },
+              { id: "4.5", name: "Enable learning-focused capabilities" },
+              { id: "4.6", name: "Māori succeeding as Māori" },
+            ],
+          },
+          {
+            num: 5,
+            name: "Create and maintain supportive and safe learning environments",
+            focusAreas: [
+              { id: "5.1", name: "Learners feel safe to participate" },
+              { id: "5.2", name: "Learning setting meets diverse needs" },
+              { id: "5.3", name: "Manage setting and promote positive behaviour" },
+              { id: "5.4", name: "Use equipment and technologies appropriately" },
+            ],
+          },
+          {
+            num: 6,
+            name: "Assess, provide feedback, and report on learning",
+            focusAreas: [
+              { id: "6.1", name: "Monitor pace of learning" },
+              { id: "6.2", name: "Identify progress and respond to needs" },
+              { id: "6.3", name: "Constructive and understandable feedback" },
+              { id: "6.4", name: "Communicate assessment information" },
+            ],
+          },
+          {
+            num: 7,
+            name: "Engage in professional learning",
+            focusAreas: [
+              { id: "7.1", name: "Continuous cycle of professional growth" },
+              { id: "7.2", name: "Undertake professional learning" },
+              { id: "7.3", name: "Engage with colleagues" },
+            ],
+          },
+          {
+            num: 8,
+            name: "Engage in productive professional relationships",
+            focusAreas: [
+              { id: "8.1", name: "Relate with parents/caregivers and whānau" },
+              { id: "8.2", name: "Cooperate in the interests of learners" },
+              { id: "8.3", name: "Contribute to the wider educational setting" },
+              { id: "8.4", name: "Communicate effectively" },
+            ],
+          },
+        ];
+
+        /** Replace with your Anthropic API key (this file will contain a secret if you do). */
+        const ANTHROPIC_API_KEY =
+          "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";
+
+        /** Merge rationales per focus area id from the model response. */
+        function buildEvidenceMap(mappedFocusAreas) {
+          const map = new Map();
+          for (const item of mappedFocusAreas || []) {
+            const fa = String(item.focusArea || "").trim();
+            if (!fa) continue;
+            const rat = (item.rationale || "").trim();
+            const existing = map.get(fa);
+            if (existing) {
+              if (rat && !existing.includes(rat)) existing.push(rat);
+            } else {
+              map.set(fa, rat ? [rat] : []);
+            }
+          }
+          return map;
+        }
+
+        function stripJsonFromMarkdown(text) {
+          const trimmed = text.trim();
+          const fence = /^```(?:json)?\s*([\s\S]*?)```$/m;
+          const m = trimmed.match(fence);
+          if (m) return m[1].trim();
+          return trimmed;
+        }
+
+        function escapeHtml(s) {
+          const div = document.createElement("div");
+          div.textContent = s;
+          return div.innerHTML;
+        }
+
+        const form = document.getElementById("reflection-form");
+        const experienceSelect = document.getElementById("experience");
+        const reflectionInput = document.getElementById("reflection");
+        const submitBtn = document.getElementById("submit-btn");
+        const formError = document.getElementById("form-error");
+        const resultsSection = document.getElementById("results");
+        const summaryBanner = document.getElementById("summary-banner");
+        const tileGrid = document.getElementById("tile-grid");
+        const fullReportWrap = document.getElementById("full-report-wrap");
+        const fullReportBtn = document.getElementById("full-report-btn");
+        const reportTableBody = document.getElementById("report-table-body");
+        const developingNote = document.getElementById("developing-note");
+
+        let lastResult = null;
+
+        function showError(msg) {
+          formError.textContent = msg || "";
+          formError.hidden = !msg;
+        }
+
+        function renderTiles(mappedFocusAreas) {
+          tileGrid.innerHTML = "";
+          for (const m of mappedFocusAreas || []) {
+            const tile = document.createElement("div");
+            tile.className = "focus-tile";
+            tile.innerHTML =
+              '<span class="tile-id">' +
+              escapeHtml(m.focusArea || "") +
+              '</span><span class="tile-name">' +
+              escapeHtml(m.focusAreaName || "") +
+              "</span>";
+            tileGrid.appendChild(tile);
+          }
+        }
+
+        function renderFullTable(mappedFocusAreas, experienceLevel) {
+          const evidence = buildEvidenceMap(mappedFocusAreas);
+          developingNote.hidden = experienceLevel !== "developing";
+          reportTableBody.innerHTML = "";
+
+          for (const std of STANDARDS) {
+            for (const fa of std.focusAreas) {
+              const tr = document.createElement("tr");
+              const rationales = evidence.get(fa.id);
+              const ratCell = document.createElement("td");
+
+              if (rationales && rationales.length) {
+                ratCell.className = "cell-rationale";
+                ratCell.textContent = rationales.join(" ");
+              } else if (rationales) {
+                ratCell.className = "cell-empty";
+                ratCell.textContent = "—";
+              } else {
+                ratCell.className = "cell-empty";
+                ratCell.textContent = "No evidence mapped in this reflection.";
+              }
+
+              tr.innerHTML =
+                '<td class="col-std">' +
+                std.num +
+                '</td><td class="col-std-name">' +
+                escapeHtml(std.name) +
+                '</td><td class="col-fa">' +
+                fa.id +
+                '</td><td class="col-fa-name">' +
+                escapeHtml(fa.name) +
+                "</td>";
+              tr.appendChild(ratCell);
+              reportTableBody.appendChild(tr);
+            }
+          }
+        }
+
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          showError("");
+          const experienceLabel = experienceSelect.options[experienceSelect.selectedIndex].text;
+          const experienceValue = experienceSelect.value;
+          const reflection = reflectionInput.value;
+
+          if (!ANTHROPIC_API_KEY || ANTHROPIC_API_KEY === "[paste your key here]") {
+            showError("Set your Anthropic API key in the script (ANTHROPIC_API_KEY).");
+            return;
+          }
+          if (!experienceValue) {
+            showError("Please select how long you have been teaching.");
+            return;
+          }
+          if (!reflection.trim()) {
+            showError("Please enter your reflection.");
+            return;
+          }
+
+          submitBtn.disabled = true;
+          fullReportWrap.hidden = true;
+          resultsSection.hidden = true;
+
+          const userContent =
+            'The teacher\'s answer to "How long have you been teaching?": ' +
+            experienceLabel +
+            "\n\nTheir reflection:\n" +
+            reflection.trim();
+
+          try {
+            const reqHeaders = new Headers();
+            reqHeaders.set("anthropic-dangerous-direct-browser-access", "true");
+            reqHeaders.set("x-api-key", ANTHROPIC_API_KEY);
+            reqHeaders.set("anthropic-version", "2023-06-01");
+            reqHeaders.set("Content-Type", "application/json");
+
+            const res = await fetch("https://api.anthropic.com/v1/messages", {
+              method: "POST",
+              headers: reqHeaders,
+              body: JSON.stringify({
+                model: "claude-sonnet-4-20250514",
+                max_tokens: 4096,
+                system: SYSTEM_PROMPT,
+                messages: [{ role: "user", content: userContent }],
+              }),
+            });
+
+            const rawBody = await res.text();
+            let errData;
+            try {
+              errData = JSON.parse(rawBody);
+            } catch (_) {
+              errData = null;
+            }
+
+            if (!res.ok) {
+              const msg =
+                (errData && errData.error && errData.error.message) ||
+                rawBody.slice(0, 200) ||
+                "Request failed.";
+              throw new Error(msg);
+            }
+
+            const data = JSON.parse(rawBody);
+            const block = data.content && data.content.find(function (b) {
+              return b.type === "text";
+            });
+            if (!block || block.type !== "text") {
+              throw new Error("Unexpected response from API.");
+            }
+
+            const rawText = stripJsonFromMarkdown(block.text);
+            let parsed;
+            try {
+              parsed = JSON.parse(rawText);
+            } catch (_) {
+              throw new Error("Could not parse model response as JSON.");
+            }
+
+            if (!parsed.mappedFocusAreas || !Array.isArray(parsed.mappedFocusAreas)) {
+              throw new Error("Invalid response: missing mappedFocusAreas array.");
+            }
+
+            lastResult = parsed;
+            summaryBanner.textContent = parsed.summary || "";
+            renderTiles(parsed.mappedFocusAreas);
+            renderFullTable(parsed.mappedFocusAreas, parsed.experienceLevel);
+            resultsSection.hidden = false;
+          } catch (err) {
+            showError(err.message || "Request failed.");
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+
+        document.getElementById("full-report-btn").addEventListener("click", function () {
+          if (!lastResult) return;
+          fullReportWrap.hidden = !fullReportWrap.hidden;
+          if (!fullReportWrap.hidden) {
+            fullReportWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
