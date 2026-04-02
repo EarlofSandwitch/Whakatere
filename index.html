@@ -179,6 +179,27 @@
         margin-top: 0.25rem;
       }
 
+      .api-key-change {
+        margin: 0 0 1rem;
+      }
+
+      .api-key-change button {
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--muted);
+        font-size: 0.8rem;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        font-family: inherit;
+      }
+
+      .api-key-change button:hover,
+      .api-key-change button:focus-visible {
+        color: var(--nz-blue);
+      }
+
       .error {
         margin-top: 1rem;
         padding: 0.75rem 1rem;
@@ -343,7 +364,7 @@
 
       <main>
         <form id="reflection-form" novalidate>
-          <div class="field">
+          <div id="api-key-field-wrap" class="field">
             <label for="api-key">Anthropic API key</label>
             <input
               type="password"
@@ -358,6 +379,9 @@
               to this browser profile can view it in developer tools.
             </p>
           </div>
+          <p id="api-key-change-wrap" class="api-key-change" hidden>
+            <button type="button" id="api-key-change-btn">Change API key</button>
+          </p>
 
           <div class="field">
             <label for="experience">How long have you been teaching?</label>
@@ -551,6 +575,9 @@
         }
 
         const form = document.getElementById("reflection-form");
+        const apiKeyFieldWrap = document.getElementById("api-key-field-wrap");
+        const apiKeyChangeWrap = document.getElementById("api-key-change-wrap");
+        const apiKeyChangeBtn = document.getElementById("api-key-change-btn");
         const apiKeyInput = document.getElementById("api-key");
         const experienceSelect = document.getElementById("experience");
         const reflectionInput = document.getElementById("reflection");
@@ -582,9 +609,33 @@
           } catch (_) {}
         }
 
-        apiKeyInput.value = getStoredApiKey();
-        apiKeyInput.addEventListener("blur", function () {
+        function applyApiKeyUI() {
+          const stored = getStoredApiKey();
+          if (stored) {
+            apiKeyInput.value = stored;
+            apiKeyFieldWrap.hidden = true;
+            apiKeyChangeWrap.hidden = false;
+          } else {
+            apiKeyFieldWrap.hidden = false;
+            apiKeyChangeWrap.hidden = true;
+          }
+        }
+
+        function syncApiKeyFromInput() {
           setStoredApiKey(apiKeyInput.value);
+          applyApiKeyUI();
+        }
+
+        applyApiKeyUI();
+
+        apiKeyInput.addEventListener("blur", function () {
+          if (!apiKeyFieldWrap.hidden) syncApiKeyFromInput();
+        });
+
+        apiKeyChangeBtn.addEventListener("click", function () {
+          apiKeyFieldWrap.hidden = false;
+          apiKeyChangeWrap.hidden = true;
+          apiKeyInput.focus();
         });
 
         function showError(msg) {
@@ -648,6 +699,7 @@
         form.addEventListener("submit", async function (e) {
           e.preventDefault();
           showError("");
+          if (!apiKeyFieldWrap.hidden) syncApiKeyFromInput();
           const apiKey = apiKeyInput.value.trim();
           const experienceLabel = experienceSelect.options[experienceSelect.selectedIndex].text;
           const experienceValue = experienceSelect.value;
